@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2e7d32">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Туалеты ПМР">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Туалеты ПМР</title>
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="lib/MarkerCluster.css">
+<link rel="stylesheet" href="lib/MarkerCluster.Default.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map"></div>
+
+<div id="topbar">
+  <button id="btnCity" class="float">📍 Город ▾</button>
+  <button id="btnFilter" class="float">Фильтры</button>
+  <button id="btnMenu" class="float round">⋮</button>
+</div>
+
+<div id="fabs">
+  <button id="btnTrack" class="float">📡 Следить за мной</button>
+  <button id="btnNearest" class="float">🚻 Ближайший ко мне</button>
+  <button id="btnAdd" class="float primary">＋ Добавить точку</button>
+</div>
+
+<div id="hint" hidden>
+  <span>Чтобы установить приложение: нажмите «Поделиться» <b>⬆︎</b> → «На экран “Домой”».</span>
+  <button id="hintClose">✕</button>
+</div>
+
+<div id="pickbar" class="panel" hidden>
+  <p>Нажмите на карте место, где находится туалет</p>
+  <div class="row">
+    <button id="pickCancel" class="btn gray">Отмена</button>
+    <button id="pickNext" class="btn green" disabled>Далее</button>
+  </div>
+</div>
+
+<div id="filterSheet" class="sheet" hidden>
+  <h2>Фильтры</h2>
+  <div id="filterBody"></div>
+  <div class="row">
+    <button id="fReset" class="btn gray">Сбросить</button>
+    <button id="fApply" class="btn green">Применить</button>
+  </div>
+</div>
+
+<div id="sheet" class="sheet" hidden>
+  <div id="sheetHandle"><i></i></div>
+  <div id="sheetBody"></div>
+</div>
+
+<div id="editor" hidden></div>
+<div id="dialog" hidden></div>
+<div id="toast" hidden></div>
+
+<input type="file" id="fileCam" accept="image/*" capture="environment" hidden>
+<input type="file" id="fileGal" accept="image/*" hidden>
+<input type="file" id="fileImport" accept=".json,.txt,application/json,text/plain" hidden>
+
+<script src="lib/leaflet.js"></script>
+<script src="lib/leaflet.markercluster.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

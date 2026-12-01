@@ -1,0 +1,68 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Create Android project
+        run: npx cap add android
+
+      - name: Permissions and icon
+        run: |
+          pip install pillow
+          python scripts/prepare-android.py
+
+      - name: Sync web files
+        run: npx cap sync android
+
+      - name: Build APK
+        run: |
+          mkdir -p ~/.android
+          cp debug.keystore ~/.android/debug.keystore
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Collect APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk pmr-toilets.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pmr-toilets-apk
+          path: pmr-toilets.apk
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --cleanup-tag -y || true
+          gh release create latest pmr-toilets.apk \
+            --title "Туалеты ПМР — Android" \
+            --notes "Скачайте pmr-toilets.apk и установите на телефон." \
+            --latest

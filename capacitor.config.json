@@ -1,0 +1,6 @@
+{
+  "appId": "ru.pmrtoilets.app",
+  "appName": "Туалеты ПМР",
+  "webDir": "docs",
+  "server": { "androidScheme": "https" }
+}
